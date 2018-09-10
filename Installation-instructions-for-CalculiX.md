@@ -48,18 +48,23 @@ tar xzfv https://www.caam.rice.edu/software/ARPACK/SRC/patch.tar.gz
 
 Edit by hand `ARmake.inc` to specify build instructions 
 
-* **Line 28**:  Change home where arpack in extracted 
-* **Line 115**: Change /bin/make to make 
-* **Line 120**: Change /bin/sh to sh 
+* **Line 28**:  Change `home = $(HOME)/ARPACK` to directory where ARPACK in extracted 
+* **Line 115**: Change `MAKE    = /bin/make` to `MAKE  =  make `
+* **Line 120**: Change `SHELL   = /bin/sh` to `SHELL =  sh `
 * **Lines 104 - 105**: Specify your fortran compiler and compiler flags, e.g. for the gnu systems: 
 ```make
 FC = gfortran
 #FFLAGS = -O -cg89 
 ``` 
-* *Line 35*: Modify the platform suffix for the library and remember it, since Calculix adapter makefile will depend on it ( by default it will use suffix INTEL for Linux and MAC for mac systems).
+* **Line 35**: Modify the platform suffix for the library and remember it, since Calculix adapter makefile will depend on it ( by default it will use suffix INTEL for Linux and MAC for mac systems). For example change 
+`PLAT = SUN4` to `PLAT = INTEL`                                                                   
 
 In case if you get compilation errors related to ETIME, you might to do the following: 
-- In the  file UTIL/second.f append * to the beginning of line 24. ( EXTERNAL ETIME becomes comments out ) 
+- In the  file UTIL/second.f append `*` to the beginning of line 24 ( that comments it out )
+```fortran
+*        EXTERNAL           ETIME
+```
+Now we are ready to build the library with `make lib`
 
 
 ## Calculix and the adapter 
@@ -71,14 +76,14 @@ wget http://www.dhondt.de/ccx_2.13.src.tar.bz2
 tar xvjf ccx_2.13.src.tar.bz2 
 ``` 
 
-The source code now is in CalculiX/ccx_2.13/src directory 
+The source code is now in CalculiX/ccx_2.13/src directory 
 
 Download and unzip the adapter 
 
-```bash 
+```shell 
 wget https://github.com/precice/calculix-adapter/archive/master.zip 
 unzip master.zip 
 ``` 
 
-Now in  the calculix-adapter-master folder edit the makefile to set path to libraries (SPOOLES, CCX, ARPACK, PRECICE_ROOT) and build with `make`
-YAML) 
+Now in  the calculix-adapter-master folder edit the makefile to set path to libraries (SPOOLES, CCX, ARPACK, PRECICE_ROOT, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`.
+ 
