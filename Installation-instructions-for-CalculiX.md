@@ -46,11 +46,11 @@ tar xzfv https://www.caam.rice.edu/software/ARPACK/SRC/arpack96.tar.gz
 tar xzfv https://www.caam.rice.edu/software/ARPACK/SRC/patch.tar.gz 
 ``` 
 
-Edit by hand `ARmake.inc` to specify build instructions 
+Edit by hand `ARmake.inc` to specify build instructions. The following changes will depend on the directory structure of your system:
 
 * **Line 28**:  Change `home = $(HOME)/ARPACK` to directory where ARPACK in extracted 
-* **Line 115**: Change `MAKE    = /bin/make` to `MAKE  =  make `
-* **Line 120**: Change `SHELL   = /bin/sh` to `SHELL =  sh `
+* **Line 115**: Change `MAKE    = /bin/make` to e.g. `MAKE  =  make ` (if needed)
+* **Line 120**: Change `SHELL   = /bin/sh` to e.g. `SHELL =  sh `  (if needed) 
 * **Lines 104 - 105**: Specify your fortran compiler and compiler flags, e.g. for the gnu systems: 
 ```make
 FC = gfortran
