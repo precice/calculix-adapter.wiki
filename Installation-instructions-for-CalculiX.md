@@ -45,6 +45,7 @@ Unpack them (they will be unpacked in the newly created directory `ARPACK`)
 ```bash 
 tar xzfv arpack96.tar.gz 
 tar xzfv patch.tar.gz 
+cd ARPACK
 ``` 
 
 Edit by hand `ARmake.inc` to specify build instructions. The following changes will depend on the directory structure of your system:
