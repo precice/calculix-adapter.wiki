@@ -73,12 +73,14 @@ Now we are ready to build the library with `make lib`
 
 Once the libraries are installed can finally install Calculix with preCICE adapter.
 
-```bash 
+```bash
+mkdir CalculiX
+cd CalculiX 
 wget http://www.dhondt.de/ccx_2.13.src.tar.bz2
 tar xvjf ccx_2.13.src.tar.bz2 
 ``` 
 
-The source code is now in CalculiX/ccx_2.13/src directory 
+The source code is now in `CalculiX/ccx_2.13/src` directory 
 
 Download and unzip the adapter 
 
