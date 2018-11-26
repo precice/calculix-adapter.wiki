@@ -43,8 +43,8 @@ wget https://www.caam.rice.edu/software/ARPACK/SRC/patch.tar.gz
 Unpack them (they will be unpacked in the newly created directory `ARPACK`) 
 
 ```bash 
-tar xzfv https://www.caam.rice.edu/software/ARPACK/SRC/arpack96.tar.gz 
-tar xzfv https://www.caam.rice.edu/software/ARPACK/SRC/patch.tar.gz 
+tar xzfv arpack96.tar.gz 
+tar xzfv patch.tar.gz 
 ``` 
 
 Edit by hand `ARmake.inc` to specify build instructions. The following changes will depend on the directory structure of your system:
