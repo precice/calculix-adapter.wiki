@@ -68,10 +68,25 @@ In case if you get compilation errors related to ETIME, you might to do the foll
 ```
 Now we are ready to build the library with `make lib`
 
+## yaml-cpp
+
+The adapter has furthermore yaml-cpp as a dependency. Either install it through your OS or e.g.
+
+```bash
+wget https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.2.zip
+unzip yaml-cpp-0.6.2.zip
+cd yaml-cpp-yaml-cpp-0.6.2
+mkdir build
+cd build
+cmake ..
+make
+```
+**Note**: If you use Boost 1.67 or newer, then you also need to install yaml-cpp 0.6 or newer
+
 
 ## Calculix and the adapter 
 
-Once the libraries are installed can finally install Calculix with preCICE adapter.
+Once the libraries are installed, you can finally install Calculix with preCICE adapter.
 
 ```bash
 mkdir CalculiX
@@ -82,12 +97,15 @@ tar xvjf ccx_2.13.src.tar.bz2
 
 The source code is now in `CalculiX/ccx_2.13/src` directory 
 
-Download and unzip the adapter 
+Download and unzip the adapter (e.g. in the `CaluliX` folder)
 
 ```shell 
 wget https://github.com/precice/calculix-adapter/archive/master.zip 
 unzip master.zip 
+cd calculix-adapter-master
 ``` 
 
-Now in  the calculix-adapter-master folder edit the makefile to set path to libraries (SPOOLES, CCX, ARPACK, PRECICE_ROOT, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`.
+Now in  the calculix-adapter-master folder edit the makefile to set path to libraries (SPOOLES, CCX, ARPACK, PRECICE_ROOT, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`. 
+
+**Note**: The adapter overwrites parts of CalculiX and builds it. You do not need to build CalculiX separately. 
  
