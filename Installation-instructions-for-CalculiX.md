@@ -15,6 +15,7 @@ Extract it in a separate directory
 ```bash 
 mkdir SPOOLES.2.2
 tar zxvf spooles.2.2.tgz -C SPOOLES.2.2
+cd SPOOLES.2.2
 ```
 
 Edit by hand configuration file `Make.inc` to change the compiler version in line 14-15 
