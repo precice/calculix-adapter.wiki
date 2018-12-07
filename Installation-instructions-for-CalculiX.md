@@ -81,7 +81,7 @@ cd build
 cmake ..
 make
 ```
-**Note**: If you use Boost 1.67 or newer, then you also need to install yaml-cpp 0.6 or newer
+**Note**: If you use Boost 1.67 or newer, then you also need to install yaml-cpp 0.6 or newer. Similarly, for an older Boost version, you also need an older yaml-cpp. Unfortunately, this is not related to the adapter's code.
 
 
 ## Calculix and the adapter 
