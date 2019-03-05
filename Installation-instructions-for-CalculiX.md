@@ -60,17 +60,15 @@ FC = gfortran
 ``` 
 * **Line 35**: Modify the platform suffix for the library and remember it, since Calculix adapter makefile will depend on it ( by default it will use suffix INTEL for Linux and MAC for mac systems). For example change 
 `PLAT = SUN4` to `PLAT = INTEL`                                                                   
-
-In case if you get compilation errors related to ETIME, you might to do the following: 
-- In the  file UTIL/second.f append `*` to the beginning of line 24 ( that comments it out )
-```fortran
-*        EXTERNAL           ETIME
-```
+* You will probably get linking errors related to ETIME, which you can bypass: In the  file `UTIL/second.f` append `*` to the beginning of line 24 ( that comments it out )
+    ```fortran
+    *        EXTERNAL           ETIME
+    ```
 Now we are ready to build the library with `make lib`
 
 ## yaml-cpp
 
-The adapter has furthermore yaml-cpp as a dependency. Either install it through your OS or e.g.
+The adapter has furthermore yaml-cpp as a dependency. Either install it through your OS or e.g. (adapt the version)
 
 ```bash
 wget https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.2.zip
@@ -86,7 +84,7 @@ make
 
 ## Calculix and the adapter 
 
-Once the libraries are installed, you can finally install Calculix with preCICE adapter.
+Once the libraries are installed, you can finally install Calculix with preCICE adapter (adapt the version).
 
 ```bash
 mkdir CalculiX
