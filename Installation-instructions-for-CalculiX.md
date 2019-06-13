@@ -89,11 +89,11 @@ Once the libraries are installed, you can finally install Calculix with preCICE 
 ```bash
 mkdir CalculiX
 cd CalculiX 
-wget http://www.dhondt.de/ccx_2.13.src.tar.bz2
-tar xvjf ccx_2.13.src.tar.bz2 
+wget http://www.dhondt.de/ccx_VERSION.src.tar.bz2
+tar xvjf ccx_VERSION.src.tar.bz2 
 ``` 
 
-The source code is now in `CalculiX/ccx_2.13/src` directory 
+The source code is now in `CalculiX/ccx_VERSION/src` directory 
 
 Download and unzip the adapter (e.g. in the `CaluliX` folder)
 
