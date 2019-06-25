@@ -103,7 +103,7 @@ unzip master.zip
 cd calculix-adapter-master
 ``` 
 
-Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (SPOOLES, CCX, ARPACK, PRECICE_ROOT, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`. You may move this file to a path known by your system, or add this to your `PATH` (careful when doing this!). See the [adapter's README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) for details.
+Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (SPOOLES, CCX, ARPACK, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`. You may move this file to a path known by your system, or add this to your `PATH` (careful when doing this!). See the [adapter's README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) for details.
 
 **Note**: The adapter overwrites parts of CalculiX and builds it. You do not need to build CalculiX separately. 
  
