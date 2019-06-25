@@ -84,7 +84,7 @@ make
 
 ## Calculix and the adapter 
 
-Once the libraries are installed, you can finally install Calculix with preCICE adapter (adapt the version, see [README.md](https://github.com/precice/calculix-adapter/blob/master/README.md)).
+Once the libraries are installed, you can finally install Calculix with preCICE adapter (adapt the `VERSION` in the link, see the beginning of [README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) to find out which one you need).
 
 ```bash
 mkdir CalculiX
