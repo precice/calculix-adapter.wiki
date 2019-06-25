@@ -76,7 +76,7 @@ unzip yaml-cpp-0.6.2.zip
 cd yaml-cpp-yaml-cpp-0.6.2
 mkdir build
 cd build
-cmake ..
+cmake -DBUILD_SHARED_LIBS=ON ..
 make
 ```
 **Note**: If you use Boost 1.67 or newer, then you also need to install yaml-cpp 0.6 or newer. Similarly, for an older Boost version, you also need an older yaml-cpp. Unfortunately, this is not related to the adapter's code.
