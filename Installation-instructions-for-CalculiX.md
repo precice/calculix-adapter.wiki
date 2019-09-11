@@ -1,3 +1,5 @@
+Before installing the adapter, CalculiX itself must be downloaded from http://www.dhondt.de. CalculiX consists of the solver, called "CCX" and a pre- and postprocessing software with graphical user interface "CGX". The installation procedure of CalculiX is described in the *README* files of the respective packages, but we also give you the necessary information here.
+
 
 Since CalculiX also depends on ARPACK and SPOOLES we first need to install them. 
 
