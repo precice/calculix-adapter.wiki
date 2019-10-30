@@ -14,7 +14,7 @@ The wiki describes how to build the preCICE adapter for CalculiX and how to use 
 
 Are you encountering an unexpected error? Have a look at our [Troubleshooting](Troubleshooting) page.
 
-Want to build on SuperMUC? Look at our [intructions](Building-on-SuperMUC)
+Want to build on SuperMUC? Look at our [instructions](Building-on-SuperMUC)
 
 ## References
 [1] Lucia Cheung Yau. Conjugate heat transfer with the multiphysics coupling library precice. Master’s thesis, Department of Informatics, Technical University of Munich, 2016.
