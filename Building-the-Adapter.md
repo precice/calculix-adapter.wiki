@@ -16,7 +16,7 @@ After [installing preCICE](https://github.com/precice/precice/wiki/Get-preCICE) 
 
 ### Makefile options
 
-The adapter is built using GNU Make. The `Makefil` contains five variables that need to be adapted to your system:
+The adapter is built using GNU Make. The `Makefile` contains a few variables on top, which need to be adapted to your system:
 
  1. `CCX`: Location of the original CalculiX solver (CCX) source code ("src" directory)
  2. `SPOOLES`: Location of SPOOLES (top-level directory)
