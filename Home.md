@@ -4,10 +4,10 @@ The wiki describes how to build the preCICE adapter for CalculiX and how to use 
 
 ## Start here
 
-1. [Build CalculiX](Installation-instructions-for-CalculiX)
+1. [Get CalculiX and the dependencies](Installation-instructions-for-CalculiX)
 2. [Build the Adapter](Building-the-Adapter)
-3. [Learn how to run a simulation](Running-Simulations)
-4. Run a tutorial:
+3. [Configure and run simulations](Running-Simulations)
+4. Follow a tutorial:
    * [Tutorial for CHT with OpenFOAM and CalculiX](https://github.com/precice/precice/wiki/Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
    * [Tutorial for FSI with OpenFOAM and CalculiX](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-OpenFOAM-and-CalculiX): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
    * [Tutorial on structure-structure coupling](https://github.com/precice/precice/wiki/Tutorial-for-SSI-with-CalculiX): Elastic beam artificially cut into two halves 
