@@ -1,10 +1,21 @@
-Before installing the adapter, CalculiX itself must be downloaded from http://www.dhondt.de. CalculiX consists of the solver, called "CCX" and a pre- and postprocessing software with graphical user interface "CGX". The installation procedure of CalculiX is described in the *README* files of the respective packages, but we also give you the necessary information here.
+The CalculiX adapter for preCICE directly modifies the source code of CalculiX and produces an alternative executable `ccx_preCICE`. Therefore, we first need to get and (optionally) build CalculiX from source.
 
+[CalculiX](http://www.dhondt.de) consists of the solver, called "CCX" and a pre- and postprocessing software with graphical user interface "CGX".
+- The installation procedure of CCX is described in its `src/README.INSTALL` files, but we also give a summary here.
+- We don't modify CGX, so you can simply get a binary package (if needed, e.g. as a preprocessor in our FSI tutorials)
 
-Since CalculiX also depends on ARPACK and SPOOLES we first need to install them. 
+## Dependencies
 
+CalculiX itself depends on [SPOOLES2.2](http://www.netlib.org/linalg/spooles/spooles.2.2.html) and [ARPACK](https://www.caam.rice.edu/software/ARPACK/). Our adapter also depends on [yaml-cpp](https://github.com/jbeder/yaml-cpp).
 
-## Spooles installation 
+These can be found in many distributions as binary packages. For example, in Ubuntu, do:
+```
+sudo apt install libarpack2-dev libspooles-dev libyaml-cpp-dev
+```
+
+### Building Spooles from source
+
+<details><summary>If you cannot get a binary for Spooles, try these instructions.</summary>
 
 Download SPOOLES, e.g: 
 
@@ -31,9 +42,11 @@ Now build the library:
 ```bash
 make lib 
 ``` 
+</details>
 
+### Building ARPACK from source
 
-## ARPACK 
+<details><summary>If you cannot get a binary for ARPACK, try these instructions.</summary>
 
 Download Arpack and patch: 
 
@@ -67,10 +80,13 @@ FC = gfortran
     *        EXTERNAL           ETIME
     ```
 Now we are ready to build the library with `make lib`
+</details>
 
-## yaml-cpp
+### Building yaml-cpp from source
 
-The adapter has furthermore yaml-cpp as a dependency. Either install it through your OS or e.g. (adapt the version)
+<details><summary>If you cannot get a binary for yaml-cpp, try these instructions.</summary>
+
+Get the latest version of yaml-cpp and build it as a shared library. For example:
 
 ```bash
 wget https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.2.zip
@@ -84,8 +100,9 @@ make
 After building, make sure that you make yaml-cpp discoverable by setting e.g. your `LD_LIBRARY_PATH`. You don't need this for the CalculiX adapter, but you would need it e.g. for the OpenFOAM adapter.
 
 **Note**: If you use Boost 1.67 or newer, then you also need to install yaml-cpp 0.6 or newer. Similarly, for an older Boost version, you also need an older yaml-cpp. Unfortunately, this is not related to the adapter's code.
+</details>
 
-## Calculix and the adapter 
+## Building CalculiX with the preCICE adapter 
 
 Once the libraries are installed, you can finally install Calculix with preCICE adapter (adapt the `VERSION` in the link, see the beginning of the [adapter's README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) to find out which one you need).
 
@@ -106,7 +123,9 @@ unzip master.zip
 cd calculix-adapter-master
 ``` 
 
-Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (SPOOLES, CCX, ARPACK, YAML) and build with `make`. Coupled CalculiX is now in the `bin` folder under the name `ccx_preCICE`. You may move this file to a path known by your system, or add this to your `PATH` (careful when doing this!). See the [adapter's README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) for details.
+Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (CCX and, if build from source, SPOOLES, ARPACK, yaml-cpp) and build with `make`.
 
-**Note**: The adapter overwrites parts of CalculiX and builds it. You do not need to build CalculiX separately. 
+You should now have a new executable `ccx_preCICE` in the `bin/` folder. You may move this file to a path known by your system, or add this to your `PATH` (careful when doing this!).
+
+**Note**: The adapter overwrites parts of CalculiX and builds it. You do not need to also build CalculiX separately, if you don't need it.
  
