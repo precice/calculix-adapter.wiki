@@ -4,6 +4,8 @@ The CalculiX adapter for preCICE directly modifies the source code of CalculiX a
 - The installation procedure of CCX is described in its `src/README.INSTALL` files, but we also give a summary here.
 - We don't modify CGX, so you can simply get a binary package (if needed, e.g. as a preprocessor in our FSI tutorials)
 
+You don't need to build the "vanilla" CalculiX before building the adapter. But you do need to get all the dependencies and the source code of CCX.
+
 ## Dependencies
 
 CalculiX itself depends on [SPOOLES2.2](http://www.netlib.org/linalg/spooles/spooles.2.2.html) and [ARPACK](https://www.caam.rice.edu/software/ARPACK/). Our adapter also depends on [yaml-cpp](https://github.com/jbeder/yaml-cpp).
@@ -104,6 +106,8 @@ After building, make sure that you make yaml-cpp discoverable by setting e.g. yo
 
 ## Building CalculiX with the preCICE adapter 
 
+### Get the source
+
 Once the libraries are installed, you can finally install Calculix with preCICE adapter (adapt the `VERSION` in the link, see the beginning of the [adapter's README.md](https://github.com/precice/calculix-adapter/blob/master/README.md) to find out which one you need).
 
 ```bash
@@ -113,7 +117,13 @@ wget http://www.dhondt.de/ccx_VERSION.src.tar.bz2
 tar xvjf ccx_VERSION.src.tar.bz2 
 ``` 
 
-The source code is now in `CalculiX/ccx_VERSION/src` directory 
+The source code is now in `CalculiX/ccx_VERSION/src` directory.
+
+### Building the "vanilla" CalculiX (optional)
+
+If you want to build the "vanilla" (i.e. without preCICE) CalculiX, you can now run `make` inside the `src/` directory. You may still run into issues with ARPACK in this case, but this is out of scope for our needs, as we use a different Makefile.
+
+### Building the modified CalculiX
 
 Download and unzip the adapter (e.g. in the `CaluliX` folder)
 
@@ -122,10 +132,7 @@ wget https://github.com/precice/calculix-adapter/archive/master.zip
 unzip master.zip 
 cd calculix-adapter-master
 ``` 
-
 Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (CCX and, if build from source, SPOOLES, ARPACK, yaml-cpp) and build with `make`.
 
-You should now have a new executable `ccx_preCICE` in the `bin/` folder. You may move this file to a path known by your system, or add this to your `PATH` (careful when doing this!).
-
-**Note**: The adapter overwrites parts of CalculiX and builds it. You do not need to also build CalculiX separately, if you don't need it.
+You should now have a new executable `ccx_preCICE` in the `bin/` folder of CalculiX. You may move this file to a path known by your system, or [add this to your `PATH`](https://unix.stackexchange.com/a/26059/36693) (careful when doing this!).
  
