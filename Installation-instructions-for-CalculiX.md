@@ -8,7 +8,9 @@ You don't need to build the "vanilla" CalculiX before building the adapter. But 
 
 ## Dependencies
 
-CalculiX itself depends on [SPOOLES2.2](http://www.netlib.org/linalg/spooles/spooles.2.2.html) and [ARPACK](https://www.caam.rice.edu/software/ARPACK/). Our adapter also depends on [yaml-cpp](https://github.com/jbeder/yaml-cpp).
+CalculiX itself depends on [SPOOLES2.2](http://www.netlib.org/linalg/spooles/spooles.2.2.html) and [ARPACK](https://www.caam.rice.edu/software/ARPACK/).
+
+Additionally, our adapter also depends on [yaml-cpp](https://github.com/jbeder/yaml-cpp).
 
 These can be found in many distributions as binary packages. For example, in Ubuntu, do:
 ```
@@ -125,14 +127,5 @@ If you want to build the "vanilla" (i.e. without preCICE) CalculiX, you can now 
 
 ### Building the modified CalculiX
 
-Download and unzip the adapter (e.g. in the `CaluliX` folder)
-
-```shell 
-wget https://github.com/precice/calculix-adapter/archive/master.zip 
-unzip master.zip 
-cd calculix-adapter-master
-``` 
-Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (CCX and, if build from source, SPOOLES, ARPACK, yaml-cpp) and build with `make`.
-
-You should now have a new executable `ccx_preCICE` in the `bin/` folder of CalculiX. You may move this file to a path known by your system, or [add this to your `PATH`](https://unix.stackexchange.com/a/26059/36693) (careful when doing this!).
+Continue to the page [Building the Adapter](Building-the-Adapter).
  
