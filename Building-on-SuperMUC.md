@@ -1,3 +1,7 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
+:information_source: SuperMUC was shut down in 2019. This page may still be useful for other clusters.
+
 In order to install CalculiX and the adapter on superMUC, a number of depencies are first required. Initially, preCICE must be installed. The instructions for installing preCICE on superMUC can be found [here](https://github.com/precice/precice/wiki/SuperMUC).
 
 Additionally, [SPOOLES](http://www.netlib.org/linalg/spooles/spooles.2.2.html), [ARPACK](https://www.caam.rice.edu/software/ARPACK/) and yaml are required. 
