@@ -118,7 +118,7 @@ wget http://www.dhondt.de/ccx_VERSION.src.tar.bz2
 tar xvjf ccx_VERSION.src.tar.bz2 
 ``` 
 
-The source code is now in `~/CalculiX/ccx_VERSION/src` directory. The adapter's [`Makefile`](https://github.com/precice/calculix-adapter/blob/master/Makefile) is looking for CCX in this directory by default, so modify it if needed.
+The source code is now in the `~/CalculiX/ccx_VERSION/src` directory. The adapter's [`Makefile`](https://github.com/precice/calculix-adapter/blob/master/Makefile) is looking for CCX in this directory by default, so modify it if needed.
 
 ### Building the "vanilla" CalculiX (optional)
 
