@@ -9,7 +9,9 @@ After [installing preCICE](https://github.com/precice/precice/wiki/Get-preCICE) 
     unzip master.zip 
     cd calculix-adapter-master
     ``` 
-2. Now in  the calculix-adapter-master folder edit the `Makefile` to set path to libraries (CCX and, if build from source, SPOOLES, ARPACK, yaml-cpp).
+2. Edit the `Makefile` to set the paths to dependencies.
+   - If you have the CalculiX source in `~/CalculiX/` and the dependencies in your global paths, you don't need to change anything.
+   - Otherwise, set `CCX` and, if built from source, the include and lib flags for SPOOLES, ARPACK, and yaml-cpp. 
 3. Clean any previous builds with `make clean`.
 4. Build with `make` (e.g. `make -j 4` for parallel).
 5. You should now have a new executable `ccx_preCICE` in the `bin/` folder of the adapter. You may move this file to a path known by your system, or [add this to your `PATH`](https://unix.stackexchange.com/a/26059/36693) (careful when doing this!).
@@ -19,15 +21,27 @@ After [installing preCICE](https://github.com/precice/precice/wiki/Get-preCICE) 
 The adapter is built using GNU Make. The `Makefile` contains a few variables on top, which need to be adapted to your system:
 
  1. `CCX`: Location of the original CalculiX solver (CCX) source code ("src" directory)
- 2. `SPOOLES`: Location of SPOOLES (top-level directory)
- 3. `ARPACK`: Location of ARPACK (top-level directory)
- 4. `YAML`: Location of the YAML parser (configuration file reader) (top-level directory)
+    - Example: `$(HOME)/CalculiX/ccx_2.16/src`
+ 2. `SPOOLES_INCLUDE`: Include flags for SPOOLES
+    - Example 1: `SPOOLES_INCLUDE   = -I/usr/include/spooles/` (installed)
+    - Example 2: `SPOOLES_INCLUDE   = -I$(HOME)/SPOOLES.2.2/` (source)
+ 3. `SPOOLES_LIBS`: Library flags for SPOOLES
+    - Example 1: `SPOOLES_LIBS      = -lspooles` (installed)
+    - Example 2: `SPOOLES_LIBS      = $(HOME)/SPOOLES.2.2/spooles.a` (source)
+ 4. `ARPACK_INCLUDE`: Include flags for ARPACK
+    - Example 1: `ARPACK_INCLUDE    = ` (installed, nothing needed)
+    - Example 2: `ARPACK_INCLUDE    = -I$(HOME)/ARPACK` (source)
+ 5. `ARPACK_LIBS`: Library flags for ARPACK
+    - Example 1: `ARPACK_LIBS       = -larpack -llapack -lblas` (installed)
+    - Example 2: `ARPACK_LIBS       = $(HOME)/ARPACK/libarpack_INTEL.a` (source)
+ 6. `YAML_INCLUDE`: Include flags for yaml-cpp
+    - Example 1: `YAML_INCLUDE      = -I/usr/include/` (installed)
+    - Example 2: `YAML_INCLUDE      = -I$(HOME)/yaml-cpp/include` (source)
+ 7. `YAML_LIBS`: Library flags for yaml-cpp
+    - Example 1: `YAML_LIBS         = -lyaml-cpp` (installed)
+    - Example 2: `YAML_LIBS         = -L$(HOME)/yaml-cpp/build -lyaml-cpp` (source)
 
-If you got SPOLLES, ARPACK, and yaml-cpp from source, you can leave the variables 2-4 empty.
-
-Other changes you _may_ need:
-- adjust the name of the ARPACK library `libarpack_INTEL.a`.
-- adjust the compiler `FC` from `mpifort` to `mpif90` or to whatever your system uses.
+You may also want to adjust the compiler `FC` from `mpifort` to `mpif90` or to any other compiler your system uses.
 
 ### Notes on preCICE versions
 
