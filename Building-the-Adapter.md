@@ -43,6 +43,18 @@ The adapter is built using GNU Make. The `Makefile` contains a few variables on 
 
 You may also want to adjust the compiler `FC` from `mpifort` to `mpif90` or to any other compiler your system uses.
 
+### Compiling with GCC 10 or newer
+
+If you compile with GCC 10 or newer, you will get the following error, originating from CalculiX:
+```
+Error: Rank mismatch between actual argument at (1) and actual argument at (2) (rank-1 and scalar)
+```
+To work around this, you need to add `-fallow-argument-mismatch` to the `FFLAGS` inside `Makefile`:
+```diff
+- FFLAGS = -Wall -O3 -fopenmp $(INCLUDES)
++ FFLAGS = -Wall -O3 -fopenmp -fallow-argument-mismatch $(INCLUDES)
+```
+
 ### Notes on preCICE versions
 
 <details><summary>In case you are using some very old preCICE version, please upgrade. Our <a href="https://precice.discourse.group/" title="preCICE forum">community</a> is happy to help you. Click here and keep reading if you loved preCICE v1.x and (optionally) wish The Beatles were still around.</summary>
